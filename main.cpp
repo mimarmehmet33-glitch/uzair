@@ -85,18 +85,18 @@ int main() {
             cout << fixed << setprecision(0) << first;
         }
 
-        // Real-time input handling [cite: 23, 41, 45]
+      
         char key = _getch();
         if(key == 'q' || key == 'Q') break;
 
-        // Reset functionality (C Key) [cite: 39]
+        
         if(key == 'c' || key == 'C') {
             first = 0; second = 0; op = 0;
             enteringFirst = true; secondStarted = false; showOnlyResult = false;
             continue;
         }
 
-        // Processing Numeric Input [cite: 37]
+        
         if(key >= '0' && key <= '9') {
             showOnlyResult = false;
             if(enteringFirst) {
@@ -106,7 +106,7 @@ int main() {
                 second = second * 10 + (key - '0');
             }
         }
-        // Processing Operator Input & Chain Operations [cite: 27, 40]
+       
         else if(key == '+' || key == '-' || key == '*' || key == '/') {
             if(!enteringFirst && secondStarted) {
                 first = calculate(first, second, op);
@@ -119,7 +119,7 @@ int main() {
             op = key;
             enteringFirst = false;
         }
-        // Calculate Result (= or Enter Key)
+      
         else if(key == '=' || key == '\r') {
             if(!enteringFirst && secondStarted) {
                 first = calculate(first, second, op);
